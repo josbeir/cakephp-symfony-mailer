@@ -11,6 +11,16 @@
 
 CakePHP remains responsible for rendering the message. Symfony Mailer is responsible for delivery, so multipart alternatives, attachments, inline `cid:` images, and CakePHP headers are preserved.
 
+## Why use this bridge?
+
+Keep CakePHP's mailer API, templates, localization, and MIME composition while gaining Symfony Mailer's transport ecosystem:
+
+- Use provider bridges and HTTP API transports for services such as Mailgun, Amazon SES, Postmark, and SendGrid.
+- Switch between Mailpit or SMTP locally and an API-backed provider in production through configuration alone.
+- Configure Symfony's failover and round-robin transports without changing application mailers.
+- Preserve multipart text/HTML messages, attachments, inline `cid:` images, custom headers, and envelope recipients.
+- Keep delivery concerns out of application mailers: CakePHP builds the message and Symfony Mailer delivers it.
+
 ## Symfony Mailer documentation
 
 This bridge delegates transport selection and delivery to Symfony Mailer. See the [Symfony Mailer documentation](https://symfony.com/doc/current/mailer.html) for DSN syntax, built-in transports, TLS settings, failover, and round-robin delivery.
@@ -62,9 +72,11 @@ composer require symfony/mailgun-mailer symfony/http-client
 Configure the transport through CakePHP's normal `EmailTransport` settings:
 
 ```php
+use CakeSymfonyMailer\Mailer\Transport\SymfonyMailerTransport;
+
 'EmailTransport' => [
     'default' => [
-        'className' => 'CakeSymfonyMailer.SymfonyMailer',
+        'className' => SymfonyMailerTransport::class,
         'dsn' => env('MAILER_DSN'),
     ],
 ],
