@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<ruleset name="CakeSymfonyMailer">
+    <description>CakePHP coding standards for the Symfony Mailer bridge.</description>
+    <rule ref="CakePHP"/>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/tmp/*</exclude-pattern>
+    <exclude-pattern>*/coverage.xml</exclude-pattern>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg name="cache" value="tmp/phpcs.cache"/>
+    <arg name="parallel" value="4"/>
+    <file>src</file>
+    <file>tests</file>
+</ruleset>

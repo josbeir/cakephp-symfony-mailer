@@ -1,0 +1,8 @@
+parameters:
+    level: 10
+    parallel:
+        maximumNumberOfProcesses: 1
+    paths:
+        - src
+        - tests
+    tmpDir: tmp/phpstan

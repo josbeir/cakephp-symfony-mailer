@@ -1,0 +1,4 @@
+/vendor/
+/tmp/
+/coverage.xml
+/composer.lock
