@@ -20,7 +20,7 @@ use Throwable;
  * CakePHP owns MIME rendering while Symfony Mailer owns provider delivery. This
  * keeps inline attachments, multipart alternatives, and Cake's headers intact.
  */
-final class SymfonyMailerTransport extends AbstractTransport
+class SymfonyMailerTransport extends AbstractTransport
 {
     /**
      * @var array<string, mixed>
@@ -29,7 +29,7 @@ final class SymfonyMailerTransport extends AbstractTransport
         'dsn' => null,
     ];
 
-    private ?TransportInterface $transport;
+    protected ?TransportInterface $transport;
 
     /**
      * @param array<string, mixed> $config Transport configuration.
@@ -79,7 +79,7 @@ final class SymfonyMailerTransport extends AbstractTransport
      *
      * @param \Cake\Mailer\Message $message Cake message.
      */
-    private function headers(Message $message): string
+    protected function headers(Message $message): string
     {
         return $message->getHeadersString(
             [
@@ -102,7 +102,7 @@ final class SymfonyMailerTransport extends AbstractTransport
      *
      * @param \Cake\Mailer\Message $message Cake message.
      */
-    private function envelope(Message $message): Envelope
+    protected function envelope(Message $message): Envelope
     {
         $from = $message->getFrom();
         if ($from === []) {
@@ -127,7 +127,7 @@ final class SymfonyMailerTransport extends AbstractTransport
      *
      * @param mixed $addresses Address map.
      */
-    private function address(mixed $addresses): Address
+    protected function address(mixed $addresses): Address
     {
         if (!is_array($addresses) || $addresses === []) {
             throw new SymfonyMailerException('The email has no valid sender address.');
@@ -150,7 +150,7 @@ final class SymfonyMailerTransport extends AbstractTransport
     }
 
     /** Lazily construct the configured Symfony transport. */
-    private function transport(): TransportInterface
+    protected function transport(): TransportInterface
     {
         if ($this->transport instanceof TransportInterface) {
             return $this->transport;
@@ -180,7 +180,7 @@ final class SymfonyMailerTransport extends AbstractTransport
      * @param \Symfony\Component\Mailer\SentMessage $sentMessage Symfony result.
      * @return array{headers: string, message: string, messageId: string}
      */
-    private function result(string $headers, string $body, Message $message, SentMessage $sentMessage): array
+    protected function result(string $headers, string $body, Message $message, SentMessage $sentMessage): array
     {
         try {
             $messageId = $sentMessage->getMessageId();

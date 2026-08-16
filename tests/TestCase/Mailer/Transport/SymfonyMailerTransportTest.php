@@ -59,6 +59,21 @@ final class SymfonyMailerTransportTest extends TestCase
         self::assertSame('from@example.com', $recording->envelope?->getSender()->getAddress());
     }
 
+    public function testCanOverrideProtectedAddressHook(): void
+    {
+        $recording = new RecordingTransport();
+        $transport = new class ([], $recording) extends SymfonyMailerTransport {
+            protected function address(mixed $addresses): Address
+            {
+                return new Address('override@example.com');
+            }
+        };
+
+        $transport->send($this->message());
+
+        self::assertSame('override@example.com', $recording->envelope?->getSender()->getAddress());
+    }
+
     public function testWrapsTransportFailureWithoutLeakingDsnOrProviderMessage(): void
     {
         $recording = new RecordingTransport();
