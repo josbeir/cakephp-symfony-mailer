@@ -11,6 +11,7 @@ env:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   test:
@@ -54,6 +55,16 @@ jobs:
           else
             vendor/bin/phpunit
           fi
+
+      - name: Upload coverage to Codecov
+        if: matrix.php-version == '8.4' && matrix.prefer-lowest == ''
+        uses: codecov/codecov-action@v5
+        with:
+          files: ./coverage.xml
+          flags: php-${{ matrix.php-version }}
+          name: php-${{ matrix.php-version }}
+          use_oidc: true
+          fail_ci_if_error: true
 
       - name: Validate prefer-lowest
         if: matrix.prefer-lowest == 'prefer-lowest'
