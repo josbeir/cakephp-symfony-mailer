@@ -25,7 +25,7 @@ Keep CakePHP's mailer API, templates, localization, and MIME composition while g
 
 This bridge delegates transport selection and delivery to Symfony Mailer. See the [Symfony Mailer documentation](https://symfony.com/doc/current/mailer.html) for DSN syntax, built-in transports, TLS settings, failover, and round-robin delivery.
 
-For provider-backed delivery, see [Using a 3rd-party transport](https://symfony.com/doc/current/mailer.html#using-a-3rd-party-transport). Install the provider bridge for the mailer you choose; API-based transports also require Symfony's `symfony/http-client` package. This plugin remains provider-agnostic and supports any transport accepted by Symfony Mailer.
+For provider-backed delivery, see [Using a 3rd-party transport](https://symfony.com/doc/current/mailer.html#using-a-3rd-party-transport). Install the provider bridge for the mailer you choose. API-based transports also require Symfony's `symfony/http-client` package; provider bridges do not necessarily install that optional HTTP client themselves. SMTP, Sendmail, and Native transports do not need it. This plugin remains provider-agnostic and supports any transport accepted by Symfony Mailer.
 
 ### Commonly supported mailers
 
@@ -61,7 +61,7 @@ composer require josbeir/cakephp-symfony-mailer
 bin/cake plugin load CakeSymfonyMailer
 ```
 
-Install the Symfony provider bridge and HTTP client required by the chosen DSN. For Mailgun API delivery, for example:
+Install the Symfony provider bridge and any additional component required by the chosen DSN. The Mailgun bridge depends on `symfony/mailer`, but its HTTP API transport does not pull in `symfony/http-client` automatically. For Mailgun API delivery, install both explicitly:
 
 ```sh
 composer require symfony/mailgun-mailer symfony/http-client
