@@ -25,7 +25,7 @@ class SymfonyMailerTransport extends AbstractTransport
     /**
      * @var array<string, mixed>
      */
-    protected array $_defaultConfig = [
+    protected array $defaultConfig = [
         'dsn' => null,
     ];
 

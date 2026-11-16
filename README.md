@@ -1,13 +1,15 @@
 # CakePHP Symfony Mailer Bridge
 
 [![PHPStan Level 10](https://img.shields.io/badge/PHPStan-level%2010-brightgreen)](https://github.com/josbeir/cakephp-symfony-mailer)
-[![Build Status](https://github.com/josbeir/cakephp-symfony-mailer/actions/workflows/ci.yml/badge.svg)](https://github.com/josbeir/cakephp-symfony-mailer/actions)
+[![Build Status](https://github.com/josbeir/cakephp-symfony-mailer/actions/workflows/ci.yml/badge.svg?branch=cake6)](https://github.com/josbeir/cakephp-symfony-mailer/actions?query=branch%3Acake6)
 [![codecov](https://codecov.io/github/josbeir/cakephp-symfony-mailer/graph/badge.svg)](https://codecov.io/github/josbeir/cakephp-symfony-mailer)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PHP Version](https://img.shields.io/badge/php-8.2%2B-blue.svg)](https://www.php.net/releases/8.2/en.php)
+[![PHP Version](https://img.shields.io/badge/php-8.5%2B-blue.svg)](https://www.php.net/releases/8.5/en.php)
 [![Packagist Downloads](https://img.shields.io/packagist/dt/josbeir/cakephp-symfony-mailer)](https://packagist.org/packages/josbeir/cakephp-symfony-mailer)
 
-`josbeir/cakephp-symfony-mailer` provides a CakePHP 5 mail transport that hands CakePHP's rendered MIME messages to Symfony Mailer.
+`josbeir/cakephp-symfony-mailer` provides a CakePHP 6 mail transport that hands CakePHP's rendered MIME messages to Symfony Mailer.
+
+The `cake6` branch targets the in-development CakePHP 6 release. Use the `main` branch for CakePHP 5 applications.
 
 CakePHP remains responsible for rendering the message. Symfony Mailer is responsible for delivery, so multipart alternatives, attachments, inline `cid:` images, and CakePHP headers are preserved.
 
@@ -50,16 +52,18 @@ Symfony also includes built-in `smtp`, `sendmail`, and `native` transports. The 
 
 ## Requirements
 
-- PHP 8.2 or newer
-- CakePHP 5.2 or newer
+- PHP 8.5 or newer
+- CakePHP 6.x (currently `6.x-dev`)
 - Symfony Mailer 7.4 or newer within the 7.x series
 
 ## Installation
 
 ```sh
-composer require josbeir/cakephp-symfony-mailer
+composer require josbeir/cakephp-symfony-mailer:dev-cake6
 bin/cake plugin load CakeSymfonyMailer
 ```
+
+Until CakePHP 6 and Chronos 4 have stable releases, the application's root `composer.json` must allow their development versions. For example, set `"minimum-stability": "dev"` and `"prefer-stable": true` before running the installation command. Dependency stability settings in this plugin do not apply to the consuming application.
 
 Install the Symfony provider bridge and any additional component required by the chosen DSN. The Mailgun bridge depends on `symfony/mailer`, but its HTTP API transport does not pull in `symfony/http-client` automatically. For Mailgun API delivery, install both explicitly:
 

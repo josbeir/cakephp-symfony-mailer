@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: ['main']
+    branches: ['cake6']
   pull_request:
-    branches: [main]
+    branches: [cake6]
 
 env:
   PHP_EXTENSIONS: intl
@@ -19,10 +19,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: [8.2, 8.3, 8.4, 8.5]
+        php-version: ['8.5']
         prefer-lowest: ['']
         include:
-          - php-version: '8.2'
+          - php-version: '8.5'
             prefer-lowest: 'prefer-lowest'
 
     steps:
@@ -56,21 +56,19 @@ jobs:
             composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
             composer require --dev dereuromark/composer-prefer-lowest:dev-master
           else
-            # Resolve against the active PHP version so 8.2/8.3/8.4 exercise
-            # PHPUnit 11/12/13 respectively instead of using one incompatible lock.
             composer update --prefer-dist --no-interaction --no-progress
           fi
 
       - name: Run PHPUnit
         run: |
-          if [[ "${{ matrix.php-version }}" == "8.4" ]]; then
+          if [[ "${{ matrix.prefer-lowest }}" == "" ]]; then
             vendor/bin/phpunit --coverage-clover=coverage.xml
           else
             vendor/bin/phpunit
           fi
 
       - name: Upload coverage to Codecov
-        if: matrix.php-version == '8.4' && matrix.prefer-lowest == ''
+        if: matrix.prefer-lowest == ''
         uses: codecov/codecov-action@v5
         with:
           files: ./coverage.xml
@@ -94,7 +92,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: ${{ env.PHP_EXTENSIONS }}
           tools: composer:v2
 
@@ -106,9 +104,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-php-8.4-composer-${{ hashFiles('composer.lock') }}
+          key: ${{ runner.os }}-php-8.5-composer-${{ hashFiles('composer.lock') }}
           restore-keys: |
-            ${{ runner.os }}-php-8.4-composer-
+            ${{ runner.os }}-php-8.5-composer-
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace CakeSymfonyMailer\Test\TestCase\Mailer\Transport;
 
+use Cake\Mailer\Mailer;
 use Cake\Mailer\Message;
 use Cake\Mailer\TransportFactory;
 use Cake\TestSuite\TestCase;
@@ -139,6 +140,17 @@ final class SymfonyMailerTransportTest extends TestCase
 
         try {
             self::assertInstanceOf(SymfonyMailerTransport::class, TransportFactory::get('default'));
+
+            $mailer = new Mailer([
+                'transport' => 'default',
+                'from' => 'from@example.com',
+                'to' => 'to@example.com',
+                'subject' => 'CakePHP delivery',
+            ]);
+            $result = $mailer->deliver('Delivered through CakePHP');
+
+            self::assertStringContainsString('Subject: CakePHP delivery', $result['headers']);
+            self::assertStringContainsString('Delivered through CakePHP', $result['message']);
         } finally {
             TransportFactory::drop('default');
         }
